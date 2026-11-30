@@ -15,7 +15,12 @@ However, there are at least more than one way to draw each of them. This is beca
 ### Big Fonts
 Used for Dialogs. Loading Dialog Text is addressed at `C0/8427`.
 
-Store value from `06` to `AB`, and load a value from address `Dlg`, relative to value in `B1`, to be compared. Branch to `C0/8451` if value is `#$FF`, Jump to `C0/8508` if value is greater than or equals `#$CD`, or Jump to `C0/8451` if value is greater than or equals `#$20`.
+Store value from `$06` to `AB`, and load a value to Accumulator (A) from address `Dlg`, relative to value in `$B1`, to be compared. Branch to `C0/8451` if value is `#$FF`, Jump to `C0/8508` if value is greater than or equals `#$CD`, or Jump to `C0/8451` if value is greater than or equals `#$20`.
+
+Lengthen A, shift it left and transfer its value to X. Then use it to transfer value in (`DlgCmdTbl` + X) to `$23`.
+
+#### C0/8451
+Load `$AB` as a relative position, and store A to address (`wDlgBuf` + `$AB`). Increment `$AB` and move on to `C0/8508`.
 
 ### Y/N Options
 Drawing those options is instructed at `C0/8F78`.
