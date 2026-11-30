@@ -1,8 +1,10 @@
 # How does Drawing Fonts Work?
 To implement the mod, I need to know how the game works so that I can make the appropriate changes.
 
-When it comes to changing font by language, there are three kinds to consider:
+When it comes to changing font by language, there are the following kinds to consider:
 * Big Fonts for Dialogs
+* Y/N Options and Gil Count
+  * While they appear to reuse other fonts, they actually use seperate graphics.
 * Small Fonts for Menu
 * "Miss" in Battle.
 * Credit Fonts
@@ -14,6 +16,12 @@ However, there are at least more than one way to draw each of them. This is beca
 Used for Dialogs. Loading Dialog Text is addressed at `C0/8427`.
 
 Store value from `06` to `AB`, and load a value from address `Dlg`, relative to value in `B1`, to be compared. Branch to `C0/8451` if value is `#$FF`, Jump to `C0/8508` if value is greater than or equals `#$CD`, or Jump to `C0/8451` if value is greater than or equals `#$20`.
+
+### Y/N Options
+Drawing those options is instructed at `C0/8F78`.
+
+### Gil Count
+Showing Window for Gil Count is instructed at `C0/9133`.
 
 ## Bank C1 - Battle Graphics
 ### Big Fonts
