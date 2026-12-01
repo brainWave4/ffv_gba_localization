@@ -18,6 +18,7 @@ Let `Dlg` be `CA/0000`, which lists all dialogs.
 Big fonts are used for Dialogs.
 
 #### C0/83AE Show Dialog Text
+This address is called from various event commands as well as opening chests.
 
 It jumps to subroutine `C0/8401` to get the pointer to dialog, then move on to the next point of address:
 
@@ -52,6 +53,9 @@ Lengthen A, shift it left and transfer its value to X. Then use it to transfer v
 Let `wDlgBuf` be `$19d3`.
 
 Load `$AB` as a relative position, and store A to address (`wDlgBuf` + `$AB`). Increment `$AB` and move on to `C0/8508`.
+
+#### C0/8F01 Load Kana
+Chain-called from Showing Dialog Text
 
 ### Y/N Options
 Drawing those options is instructed at `C0/8F78`.
