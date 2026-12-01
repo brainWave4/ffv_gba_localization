@@ -13,11 +13,18 @@ However, there are at least more than one way to draw each of them. This is beca
 
 ## Bank C0 - Field
 ### Big Fonts
-Let `Dlg` be `CA/0000`, which lists the dialogs.
+Let `Dlg` be `CA/0000`, which lists all dialogs.
 
-Used for Dialogs. Loading Dialog Text is addressed at `C0/8427`.
+Used for Dialogs. Showing Dialog Text is addressed at `C0/83AE`.
 
-Store value from `$06` to `AB`, and load a value to Accumulator (A) from address `Dlg`, relative to value in `$B1`, to be compared. Branch to `C0/8451` if value is `#$FF`, Jump to `C0/8508` if value is greater than or equals `#$CD`, or Jump to `C0/8451` if value is greater than or equals `#$20`.
+It jumps to subroutine `C0/8401` to get the pointer to dialog, then `C0/8F54`.
+
+Next, it loads the value from address (`Dlg` + X) for comparison. Branches to `C0/83FA` if the value is zero.
+
+#### C0/8401 Get Pointer to Dialog
+#### C0/8427 Loading Dialog Text
+
+Store value from `$06` to `$AB`, and load a value to Accumulator (A) from address `Dlg`, relative to value in `$B1`, to be compared. Branch to `C0/8451` if value is `#$FF`, Jump to `C0/8508` if value is greater than or equals `#$CD`, or Jump to `C0/8451` if value is greater than or equals `#$20`.
 
 Lengthen A, shift it left and transfer its value to X. Then use it to transfer value in (`DlgCmdTbl` + X) to `$23`.
 
