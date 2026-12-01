@@ -15,11 +15,31 @@ However, there are at least more than one way to draw each of them. This is beca
 ### Big Fonts
 Let `Dlg` be `CA/0000`, which lists all dialogs.
 
-Used for Dialogs. Showing Dialog Text is addressed at `C0/83AE`.
+Big fonts are used for Dialogs.
 
-It jumps to subroutine `C0/8401` to get the pointer to dialog, then `C0/8F54`.
+#### C0/83AE Show Dialog Text
+
+It jumps to subroutine `C0/8401` to get the pointer to dialog, then move on to the next point of address:
+
+##### C0/83B1
+Jumps to subroutine `C0/8F54`.
 
 Next, it loads the value from address (`Dlg` + X) for comparison. Branches to `C0/83FA` if the value is zero.
+
+Jump to `C0/8427` to load Dialog Text, then store value from `$06` to `$AB`.
+
+##### C0/8363
+Until `$AB` equals `#$40`, go to the following subroutines: `C0/8D3B`, `WaitVBlank`, `DrawPlayerSprite`, `DrawObjSprites` and finally, `DrawOverlaySprites`.
+
+If `$B8` equals zero, go to the following subroutines: `C0/4AAD`, `C0/4AC1` (to wait for keypress) and `C0/4AAD`.
+
+##### C0/83E6
+Store Zero to `$B8` and increment `$A5`. Jump to `WaitVBlank`, `DrawPlayerSprite`, `DrawObjSprites`, then `DrawOverlaySprites`. If `$B3` is zero, then go back to `C0/83B1`.
+
+##### C0/83FA
+Jump to subroutine `C0/94A8`, then `WaitVBlank`.
+
+Finally, Return from SubRoutine.
 
 #### C0/8401 Get Pointer to Dialog
 #### C0/8427 Loading Dialog Text
