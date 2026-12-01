@@ -54,8 +54,8 @@ Let `wDlgBuf` be `$19d3`.
 
 Load `$AB` as a relative position, and store A to address (`wDlgBuf` + `$AB`). Increment `$AB` and move on to `C0/8508`.
 
-#### C0/8F01 Load Kana
-Chain-called from Showing Dialog Text
+#### C0/8F01 Load Fonts Character Graphics
+Chain-called from Showing Dialog Text. It loads hiragana and katakana as well as kanji.
 
 ### Y/N Options
 Drawing those options is instructed at `C0/8F78`.
