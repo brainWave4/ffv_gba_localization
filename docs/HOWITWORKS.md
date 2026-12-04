@@ -67,6 +67,11 @@ Showing Window for Gil Count is instructed at `C0/9133`.
 ### Big Fonts
 The instruction for drawing large fonts is addressed at `C1/2971`. It is used for the upper dialog window, for scripted events or announcing attacks.
 
-The source address is stored from `BCA0` to `B8`, while the destination address is stored from `BCA2` to `BA`.
+The source address is stored from `$BCA0` to `$B8`, while the destination address is stored from `$BCA2` to `$BA`.
 
-For every byte of string (next is called in `C1/299A`), it is gotten from the address stored in `B8` to be checked what kind of character it is. When the byte reads `#$20`, it has a special effect for the next byte. The loop ends when the byte reads `#$01` or `#$00`. Otherwise, draw kana.
+For every byte of string (next is called in `C1/299A`), it is gotten from the address stored in `$B8` to be checked what kind of character it is. When the byte reads `#$20`, it has a special effect for the next byte. The loop ends when the byte reads `#$01` or `#$00`. Otherwise, draw kana.
+
+### Small Fonts
+Drawing small text is addressed at `C1/2DAC`.
+
+Store `TileFlags` from `$BCA5` to `$BE`. Shift `$BCA4` left. Store source address from `$BCA0` to `$B8`, and destination address from `$BCA2` to `$BA`.
