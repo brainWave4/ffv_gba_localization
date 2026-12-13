@@ -74,4 +74,10 @@ For every byte of string (next is called in `C1/299A`), it is gotten from the ad
 ### Small Fonts
 Drawing small text is addressed at `C1/2DAC`.
 
-Store `TileFlags` from `$BCA5` to `$BE`. Shift `$BCA4` left. Store source address from `$BCA0` to `$B8`, and destination address from `$BCA2` to `$BA`.
+Store `TileFlags` from `$BCA5` to `$BE`. Shift `$BCA4` left. Store source address from `$BCA0` to `$B8`, and destination address from `$BCA2` to `$BA`. Add `$BA` and `$BC4A` (line width) to `$BC`, and `$BB` and `#0` to `$BD`.
+
+##### C0/2DCF
+Load from the address stored at `$B8` to the accumulator. If it's equals to zero, jump to [C0/2DE9](#####c0/2de9).
+
+##### C0/2DE9
+Return to Subroutine.
