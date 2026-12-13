@@ -76,7 +76,9 @@ For every byte of string (next is called in `C1/299A`), it is gotten from the ad
 ### Small Fonts
 #### C1/2DAC Draw Small Text
 
-Store `TileFlags` from `$BCA5` to `$BE`. Shift `$BCA4` left. Store source address from `$BCA0` to `$B8`, and destination address from `$BCA2` to `$BA`. Add `$BA` and `$BC4A` (line width) to `$BC`, and `$BB` and `#0` to `$BD`.
+Store `TileFlags` (2-bytes long) from `$BCA5` to `$BE`. Shift `$BCA4` left. Store source address from `$BCA0` to `$B8`, and destination address from `$BCA2` to `$BA`. Add `$BA` and `$BC4A` to `$BC` (the result is the difference in line width between kana line and dakuten line), and `$BB` and `#0` to `$BD`.
+
+Load `#$0000` to Y.
 
 ##### C1/2DCF
 Load from the address stored at `$B8` to the accumulator. If it's equals to zero, branch to [C1/2DE9](#c1/2de9). Else, branch to [C1/2DE0](#c1/2de0) if it's less than `#$20`.
@@ -94,5 +96,18 @@ Afterwards, jump back to [C1/2DCF](#c12dcf) and continue the loop.
 Return to Subroutine.
 
 #### C1/2DEA Draw Small Text Character
+Branch to [C1/2DFD](#c12dfd) if accumulator is less than `#$53`.
+
+##### C1/2DEE No Dakutan
+Store the value in accumulator (A) into address (`$BC` + Y) and load `#$FF` to A.
+
+##### C1/2DF2
+Store the value in accumulator (A) into address (`$BA` + Y) and increment Y. Load `TileFlags` from `$BE` to A, then store it in addresses (`$BC` + Y) and (`$BA` + Y). Increment Y again, and return to subroutine.
+
+##### C1/2DFD
+Branch to [C1/2E0B](#c12e0b) if accumulator (A) is less than `#$49`. Add `#$17` to A and store it to address (`$BC` + Y). Load `#$52` to A for handakuten, and jump back to [C1/2DF2](#c12df2).
+
+##### C1/2E0B
+Add `#$40` to accumulator (A) and store the result in address (`$BC` + Y). Load `#$51` to A for dakutan, and jump back to [C1/2DF2](#c12df2).
 
 #### C1/2F5D Decode Small Text Escapes
