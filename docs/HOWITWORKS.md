@@ -71,13 +71,28 @@ The source address is stored from `$BCA0` to `$B8`, while the destination addres
 
 For every byte of string (next is called in `C1/299A`), it is gotten from the address stored in `$B8` to be checked what kind of character it is. When the byte reads `#$20`, it has a special effect for the next byte. The loop ends when the byte reads `#$01` or `#$00`. Otherwise, draw kana.
 
+#### C1/299A Get Next Byte
+
 ### Small Fonts
-Drawing small text is addressed at `C1/2DAC`.
+#### C1/2DAC Draw Small Text
 
 Store `TileFlags` from `$BCA5` to `$BE`. Shift `$BCA4` left. Store source address from `$BCA0` to `$B8`, and destination address from `$BCA2` to `$BA`. Add `$BA` and `$BC4A` (line width) to `$BC`, and `$BB` and `#0` to `$BD`.
 
-##### C0/2DCF
-Load from the address stored at `$B8` to the accumulator. If it's equals to zero, jump to [C0/2DE9](#####c0/2de9).
+##### C1/2DCF
+Load from the address stored at `$B8` to the accumulator. If it's equals to zero, branch to [C1/2DE9](#c1/2de9). Else, branch to [C1/2DE0](#c1/2de0) if it's less than `#$20`.
 
-##### C0/2DE9
+Jump to subroutines [C1/2DEA to draw a character](#c12dea-draw-small-text-character), then [C1/299A to get next byte](#c1299a-get-next-byte).
+
+And finally, loop back.
+
+##### C1/2DE0
+Jump to subroutines [C1/2F5D for decoding](#c12f5d-decode-small-text-escapes), then [C1/299A to get next byte](#c1299a-get-next-byte).
+
+Afterwards, jump back to [C1/2DCF](#c12dcf) and continue the loop.
+
+##### C1/2DE9
 Return to Subroutine.
+
+#### C1/2DEA Draw Small Text Character
+
+#### C1/2F5D Decode Small Text Escapes
