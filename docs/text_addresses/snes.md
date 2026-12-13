@@ -58,4 +58,4 @@
 
 |From|To|Type|Content
 |----|----|----|---
-|$D000|$F7FF|1bpp|Big Fonts for Kana
+|$D000|$F7FF|1bpp|Big Fonts for Kanji
