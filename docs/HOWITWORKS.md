@@ -99,15 +99,17 @@ Return to Subroutine.
 Branch to [C1/2DFD](#c12dfd) if accumulator is less than `#$53`.
 
 ##### C1/2DEE No Dakutan
-Store the value in accumulator (A) into address (`$BC` + Y) and load `#$FF` to A.
+Store the value in accumulator (A) into address (Address stored in `$BC` + Y) and load `#$FF` to A.
 
 ##### C1/2DF2
-Store the value in accumulator (A) into address (`$BA` + Y) and increment Y. Load `TileFlags` from `$BE` to A, then store it in addresses (`$BC` + Y) and (`$BA` + Y). Increment Y again, and return to subroutine.
+Store the value in accumulator (A) into address (Address stored in `$BA` + Y) and increment Y. Load `TileFlags` from `$BE` to A, then store it in addresses (Address stored in `$BC` + Y) and (Address stored in `$BA` + Y). Increment Y again, and return to subroutine.
 
 ##### C1/2DFD
-Branch to [C1/2E0B](#c12e0b) if accumulator (A) is less than `#$49`. Add `#$17` to A and store it to address (`$BC` + Y). Load `#$52` to A for handakuten, and jump back to [C1/2DF2](#c12df2).
+Branch to [C1/2E0B](#c12e0b) if accumulator (A) is less than `#$49`. Add `#$17` to A and store it to address (Address stored in `$BC` + Y). Load `#$52` to A for handakuten, and jump back to [C1/2DF2](#c12df2).
 
 ##### C1/2E0B
-Add `#$40` to accumulator (A) and store the result in address (`$BC` + Y). Load `#$51` to A for dakutan, and jump back to [C1/2DF2](#c12df2).
+Add `#$40` to accumulator (A) and store the result in address (Address stored in `$BC` + Y). Load `#$51` to A for dakutan, and jump back to [C1/2DF2](#c12df2).
+
+Overall, this function essentially sets **which tile to draw**.
 
 #### C1/2F5D Decode Small Text Escapes
