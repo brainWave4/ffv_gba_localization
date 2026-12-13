@@ -1,11 +1,12 @@
 # How does Drawing Fonts Work?
 To implement the mod, I need to know how the game works so that I can make the appropriate changes.
 
-When it comes to changing font by language, there are the following kinds to consider:
+When it comes to changing font by language, there are the following to consider:
 * Big Fonts for Dialogs
 * Y/N Options and Gil Count
   * While they appear to reuse other fonts, they actually use seperate graphics.
 * Small Fonts for Menu
+* Selecting Letters for Naming Bartz
 * "Miss" in Battle.
 * Credit Fonts
 
