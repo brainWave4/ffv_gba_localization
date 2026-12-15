@@ -6,7 +6,10 @@ I can also override the kana graphics with letters, assuming they would not be u
 ## Bank C0 - Field
 ### Big Fonts
 ### Y/N Options, Gil Count
-Since there are tilemaps dedicated to them, the path of least resistance is to edit them directly.
+Since there are tilemaps dedicated to them, the path of least resistance is to edit them directly (see [$D340 below](#d340-tilemap)).
+
+The tilesets for setting up the Y/N options will also have to be edited, too.
+#### $D340 Tilemap
 
 The "giru" kanas can be replaced by just a "G". Showing the initial should be enough.
 
@@ -20,12 +23,10 @@ For the Y/N options, the tilemap contains three unique kanas total. With each us
 |Spanish|Sí|2|No|2|4|8
 
 Fortunately, among the locazations, their max size matches the original Japanese, and that's assuming all letters use 2 tiles each.
-
-The tilesets for setting up the Y/N options will also have to be edited, too.
 ## Bank C1 - Battle Graphics
 ### Big Fonts
 ### Small Fonts
 
 # Bank D4
-## D4/9E20 "Miss" Output
-Just edit the kana directly there.
+## $9E20 "Miss" Output
+Just edit the kana directly in the tilemap here.
