@@ -25,3 +25,7 @@ The tilesets for setting up the Y/N options will also have to be edited, too.
 ## Bank C1 - Battle Graphics
 ### Big Fonts
 ### Small Fonts
+
+# Bank D4
+## D4/9E20 "Miss" Output
+Just edit the kana directly there.

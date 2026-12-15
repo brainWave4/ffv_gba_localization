@@ -54,6 +54,12 @@
 |$724A|$7F9F|Text|Job/Ability Descriptions
 |$F000|$FFFF|2bpp|Small Fonts
 
+# Bank D4
+
+|From|To|Type|Content
+|----|----|----|---
+|$9E20|$9E4F|3bpp|"Miss" Graphics
+
 # Bank DB
 
 |From|To|Type|Content
