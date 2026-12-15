@@ -126,15 +126,20 @@ Before this function is called, Text Length is stored into Accumulator (A), Sour
 
 Push Data Bank Register to stack as well as Processor Status. Shorten A to 1-byte, and bring the high byte to A. Push A into stack and pull it to B. Exchange the high byte to A and push it to stack again.
 
-And A with `#$7f` and store it to `$7b`. Store zero to `$7c`. Pull from stack to A. Store zero in `$79` and `$7a`. And A with `#$80` and store it in `$7d`. Branch to [C2/E5B9](#c2e5b9) if minus. Else, Decrement `$7a` first.
+And A with `#$7F` and store it to `$7B` (as length). Store zero to `$7C`. Pull from stack to A. Store zero in `$79` and `$7A`. And A with `#$80` and store it in `$7D`. Branch to [C2/E5B9](#c2e5b9) if minus. Else, Decrement `$7A` first.
 
 ##### C2/E5B9
+Shorten A. Load (`$0000` + Y) to A. Branch to [C2/E5EA](#c2e5ea) if A is zero.
+
+Increment Y. Branch to [C2/E5DB](#c2e5db) if minus.
+
+Jump to Subroutine C2/E5ED to get Dakuten. Push A to stack. And A with `#$00FF`, and store it to (`$7E0000` + X). Pull stack to A. Exchange bytes in A and and it with `#$00FF`. Store it in (`$7DFFC0` + X). Branch to [C2/E5E4](#c2e5e4).
 
 ##### C2/E5DB
-Lengthen A, and it with `#$00FF`, and store it to (`$7e0000` + X).
+Lengthen A, and it with `#$00FF`, and store it to (`$7E0000` + X).
 
 ##### C2/E5E4
-Increment X by 2, Decrement `$7b` once and branch back to [C2/E5B9](#c2e5b9) if A is not zero.
+Increment X by 2, Decrement `$7B` once and branch back to [C2/E5B9](#c2e5b9) if A is not zero.
 
 ##### C2/E5EA
 Pull a byte to Processor Status from stack, and another to Data Bank Register. Return to Subroutine.
