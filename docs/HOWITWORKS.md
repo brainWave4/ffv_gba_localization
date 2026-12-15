@@ -10,7 +10,7 @@ When it comes to changing font by language, there are the following to consider:
 * "Miss" in Battle.
 * Credit Fonts
 
-However, there are at least more than one way to draw each of them. This is because each instructions are contained within their own banks.
+However, in some cases, there are at least more than one way to draw each of them. This is because each instructions are contained within their own banks.
 
 ## Bank C0 - Field
 ### Big Fonts
@@ -116,3 +116,25 @@ Add `#$40` to accumulator (A) and store the result in address (Address stored in
 Overall, this function essentially sets **which tile to draw**.
 
 #### C1/2F5D Decode Small Text Escapes
+
+## Bank C2/A000 - Menu
+
+### Small Fonts
+
+#### C2/E59D Draw Text
+Before this function is called, Text Length is stored into Accumulator (A), Source Bank into Data Bank (B), Source Address into Y (Indexes are 2-bytes) and Destination Address into X.
+
+Push Data Bank Register to stack as well as Processor Status. Shorten A to 1-byte, and bring the high byte to A. Push A into stack and pull it to B. Exchange the high byte to A and push it to stack again.
+
+And A with `#$7f` and store it to `$7b`. Store zero to `$7c`. Pull from stack to A. Store zero in `$79` and `$7a`. And A with `#$80` and store it in `$7d`. Branch to [C2/E5B9](#c2e5b9) if minus. Else, Decrement `$7a` first.
+
+##### C2/E5B9
+
+##### C2/E5DB
+Lengthen A, and it with `#$00FF`, and store it to (`$7e0000` + X).
+
+##### C2/E5E4
+Increment X by 2, Decrement `$7b` once and branch back to [C2/E5B9](#c2e5b9) if A is not zero.
+
+##### C2/E5EA
+Pull a byte to Processor Status from stack, and another to Data Bank Register. Return to Subroutine.
