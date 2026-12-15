@@ -61,6 +61,8 @@ Chain-called from Showing Dialog Text. It loads hiragana and katakana as well as
 ### Y/N Options
 Drawing those options is instructed at `C0/8F78`.
 
+Tileset for Y/N window is at `C0/90F7`.
+
 ### Gil Count
 Showing Window for Gil Count is instructed at `C0/9133`.
 
