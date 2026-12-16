@@ -3,5 +3,7 @@
 *.smc
 *.srm
 
+*.kra~
+
 *.snesmod
 *.zip
