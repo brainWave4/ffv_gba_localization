@@ -44,11 +44,11 @@ label = "Italian"
 value = "es"
 label = "Spanish"
 
-[[resource]]
-feature = "localization"
-id = "gba-rom"
-label = "Select the FFV PAL GBA Rom"
-format = "file"
-file_patterns = "*.gba"
-file_description = "GBA Rom (*.gba)"
-required = true
+#[[resource]]
+#feature = "localization"
+#id = "gba-rom"
+#label = "Select the FFV PAL GBA Rom"
+#format = "file"
+#file_patterns = "*.gba"
+#file_description = "GBA Rom (*.gba)"
+#required = true
