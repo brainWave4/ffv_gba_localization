@@ -1,0 +1,76 @@
+schema = 1
+fallback = "en"
+
+# Gil for Count
+
+[[rom_patch]]
+address = "0x00d520"
+source_hex = "ff05ff15fffeff10ff08fffeff08ff04"
+hex_en = ""
+
+[[rom_patch]]
+address = "0x00d540"
+source_hex = "ff00ff08ff28ff28ff29ff29ff2aff6c"
+hex_en = ""
+
+# Y/N Option Texts
+
+[[rom_patch]]
+address = "0x00d6c0"
+source_hex = "ff00ff00ff10ff10ff23ff20ff20ff20"
+hex_en = ""
+
+[[rom_patch]]
+address = "0x00d6e0"
+source_hex = "ff00ff00ff20ff20fff8ff20ff20ff20"
+hex_en = ""
+
+[[rom_patch]]
+address = "0x00d700"
+source_hex = "ff00ff00ff00ff08ff08ff10ff10ff10"
+hex_en = ""
+
+[[rom_patch]]
+address = "0x00d720"
+source_hex = "ff00ff00ff00ff00ff20ff10ff10ff08"
+hex_en = ""
+
+[[rom_patch]]
+address = "0x00d740"
+source_hex = "ff00ff00ff04ff03ff00ff03ff1cff00"
+hex_en = ""
+
+[[rom_patch]]
+address = "0x00d760"
+source_hex = "ff00ff00ff00ffc0ff00ffe0ff20ff40"
+hex_en = ""
+
+[[rom_patch]]
+address = "0x00d8c0"
+source_hex = "ff20ff23ff24ff14ff13ff00ff00ff00"
+hex_en = ""
+
+[[rom_patch]]
+address = "0x00d8e0"
+source_hex = "ff20ffe0ff30ff28ffc0ff00ff00ff00"
+hex_en = ""
+
+[[rom_patch]]
+address = "0x00d900"
+source_hex = "ff10ff10ff09ff09ff06ff00ff00ff00"
+hex_en = ""
+
+[[rom_patch]]
+address = "0x00d920"
+source_hex = "ff08ff08ff08ff00ff00ff00ff00ff00"
+hex_en = ""
+
+[[rom_patch]]
+address = "0x00d940"
+source_hex = "ff00ff01ff02ff04ff08ff10ff00ff00"
+hex_en = ""
+
+[[rom_patch]]
+address = "0x00d960"
+source_hex = "ff80ff80ff40ff40ff40ff3cff00ff00"
+hex_en = ""
