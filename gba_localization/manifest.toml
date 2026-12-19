@@ -8,7 +8,7 @@ resolver = "declarative"
 save_compatibility = "shared"
 
 [[target]]
-game_id = "ffv-jp"
+game_id = "finalfantasyv-jpn"
 rom_sha256 = "c6858d5c02894a6cc71f4dd452c7f288b319d1952ca56fdb185b4bf5e26244a2"
 
 [[feature]]
